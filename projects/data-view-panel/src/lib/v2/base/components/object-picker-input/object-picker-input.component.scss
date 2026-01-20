@@ -1,0 +1,23 @@
+:host {
+  .dvp-picker {
+    ::ng-deep {
+      mat-form-field {
+        .mdc-text-field--filled {
+          border-top-left-radius: 0;
+        }
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+      }
+
+    }
+    .mdc-button{
+      min-width: 40px;
+    }
+    button {
+      background-color: var(--mdc-filled-text-field-container-color, var(--mat-sys-surface-variant));
+      height: 3.5rem;
+      border-radius: var(--mdc-filled-text-field-container-shape, var(--mat-sys-corner-extra-small)) 0 0 var(--mdc-filled-text-field-container-shape, var(--mat-sys-corner-extra-small)) ;
+      border-bottom: solid 1px black;
+    }
+  }
+}

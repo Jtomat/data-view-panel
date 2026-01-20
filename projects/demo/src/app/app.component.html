@@ -1,0 +1,11 @@
+<!--<div style="width: 600px;     height: 300px;  padding: 1rem">-->
+<!--    <dvp-data-group-grid [configuration]="$any(conf())" (stateChanged)="upd($event)"></dvp-data-group-grid>-->
+<!--&lt;!&ndash;    <dvp-plain-number-control [configuration]="$any(styleObj)"></dvp-plain-number-control>&ndash;&gt;-->
+<!--</div>-->
+<!--<dvp-editor-plot-zone [(state)]="conf"></dvp-editor-plot-zone>-->
+<!--<dvp-plot-editor [(state)]="conf"></dvp-plot-editor>-->
+<!--<div class="w-100 h-100"><dvp-data-group-grid class="w-100 h-100" [configuration]="conf()" /></div>-->
+
+<!--<app-editor [(plotConf)]="conf" [(state)]="style" (stateChange)="log($event)"></app-editor>-->
+<dvp-widget-container [model]="widget" (dataChanged)="console.log($event)"></dvp-widget-container>
+<!--<dvp-dashboard></dvp-dashboard>-->

@@ -1,0 +1,15 @@
+:host {
+  .dvp-tab-body {
+    border: white 1px solid;
+    border-bottom-left-radius:  1rem;
+    border-bottom-right-radius: 1rem;
+    height:  calc(100% - 42px) !important
+  }
+
+  .nav-link {
+    border: white 1px solid;
+    &:not(.disabled) {
+      cursor: pointer;
+    }
+  }
+}

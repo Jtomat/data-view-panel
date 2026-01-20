@@ -1,0 +1,7 @@
+<label #dragHandle class="input-group-text">{{ titleComputed() ?? 'Title' }}</label>
+
+<select class="form-select" [(ngModel)]="state">
+  @for (st of styleList; track $index) {
+    <option [value]="st.toLowerCase()">{{ st }}</option>
+  }
+</select>

@@ -1,0 +1,31 @@
+<mat-form-field class="w-100">
+  <mat-label>Поиск</mat-label>
+  <input type="text" form matInput [ngModel]="''" (ngModelChange)="filter($event)" />
+</mat-form-field>
+<div class="h-100 w-100 overflow-auto">
+  <table class="dvp-table-styling" mat-table matSort [dataSource]="dataSource" (matSortChange)="sortData($event)">
+    <ng-container matColumnDef="select">
+      <th *matHeaderCellDef mat-header-cell></th>
+      <td *matCellDef="let row" mat-cell>
+        <mat-checkbox
+          [checked]="selection.isSelected(row)"
+          (click)="$event.stopPropagation()"
+          (change)="$event ? selection.toggle(row) : null"
+        />
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="name">
+      <th *matHeaderCellDef mat-header-cell mat-sort-header>Название</th>
+      <td *matCellDef="let row" mat-cell (click)="selection.toggle(row)">{{ row.name }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="info">
+      <th *matHeaderCellDef mat-header-cell mat-sort-header>Описание</th>
+      <td *matCellDef="let row" mat-cell (click)="selection.toggle(row)">{{ row.info }}</td>
+    </ng-container>
+
+    <tr *matHeaderRowDef="displayedColumns; sticky: true" mat-header-row></tr>
+    <tr *matRowDef="let row; columns: displayedColumns" mat-row></tr>
+  </table>
+</div>

@@ -1,0 +1,2 @@
+<label #dragHandle class="input-group-text">{{ titleComputed() ?? 'Title' }}</label>
+<input type="number" class="form-control" [min]="min()" [max]="max()" [(ngModel)]="state" />

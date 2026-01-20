@@ -1,0 +1,10 @@
+<ul class="nav nav-tabs">
+  @for (item of this.configuration.items; track $index) {
+    <li class="nav-item">
+      <a class="nav-link" [class.active]="isSelected(item)" (click)="select(item)">{{ item.title }}</a>
+    </li>
+  }
+</ul>
+<div #container class="dvp-tab-body w-100"></div>
+<!--<a class="nav-link active" aria-current="page">Active</a>-->
+<!--<a class="nav-link disabled" aria-disabled="true">Disabled</a>-->

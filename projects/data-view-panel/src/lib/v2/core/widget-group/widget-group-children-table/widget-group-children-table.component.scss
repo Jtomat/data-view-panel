@@ -1,0 +1,13 @@
+:host {
+  .dvp-widget-group-table {
+    max-height: 23rem;
+
+    table {
+      border-collapse: unset;
+    }
+  }
+
+  .mat-mdc-header-cell {
+    border-bottom: solid 2px black;
+  }
+}

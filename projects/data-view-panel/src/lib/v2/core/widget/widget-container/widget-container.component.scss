@@ -1,0 +1,25 @@
+:host {
+  .dvp-settings-icon {
+    position: absolute;
+    font-size: 1.25rem;
+    right: 1rem;
+    z-index: 200;
+  }
+
+  // TODO: переименовать
+  .dvp-widget-headline {
+    width: 100%;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    position: absolute;
+    top: 0rem;
+    z-index: 200;
+    display: flex;
+
+    .dvp-widget-headline-text {
+      background:  var(--mat-sys-surface);
+      padding-left: 0.25rem;
+      padding-right: 0.25rem;
+    }
+  }
+}

@@ -1,0 +1,54 @@
+<mat-toolbar class="dvp-table-toolbar">
+  <button mat-button class="dvp-table-toolbar-btn" (click)="addChild()"><i class="fas fa-plus"></i></button>
+  <button
+    mat-button
+    class="dvp-table-toolbar-btn"
+    [disabled]="selection.isEmpty()"
+    (click)="removeChild(selection.selected[0])"
+  >
+    <i class="fas fa-minus"></i>
+  </button>
+</mat-toolbar>
+<div class="w-100 overflow-auto dvp-toolbar-border dvp-widget-group-table">
+  <table class="dvp-table-styling" style="min-height: 5rem; max-height: 5rem" mat-table [dataSource]="dataSource">
+    <ng-container matColumnDef="select">
+      <th *matHeaderCellDef mat-header-cell></th>
+      <td *matCellDef="let row" mat-cell>
+        <mat-checkbox
+          [checked]="selection.isSelected(row)"
+          (click)="$event.stopPropagation()"
+          (change)="$event ? selection.toggle(row) : null"
+        />
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="commands">
+      <th *matHeaderCellDef mat-header-cell></th>
+      <td *matCellDef="let row" class="dvp-table-command" mat-cell (click)="selection.select(row)">
+        <button class="dvp-table-command-btn" mat-button><i class="fas fa-link"></i></button>
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="name">
+      <th *matHeaderCellDef mat-header-cell>Название</th>
+      <td *matCellDef="let row" mat-cell (click)="selection.select(row)">
+        <dvp-text-input class="mt-4" [data]="row.name" (dataChange)="updateField(row, 'container.label', $event)" />
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="type">
+      <th *matHeaderCellDef mat-header-cell>Тип</th>
+      <td *matCellDef="let row" mat-cell (click)="selection.select(row)">
+        <dvp-dropdown-input
+          class="mt-4"
+          valueField="token"
+          textField="name"
+          [data]="row.type"
+          [options]="allowedWidgets"
+          (dataChange)="updateField(row, 'contentToken', $event.token)"
+        />
+      </td>
+    </ng-container>
+
+    <tr *matHeaderRowDef="displayedColumns; sticky: true" mat-header-row></tr>
+    <tr *matRowDef="let row; columns: displayedColumns" mat-row></tr>
+  </table>
+</div>

@@ -1,0 +1,14 @@
+<!--<svg #dragHandle class="dvp-drag-group" width="70" height="25" [class.d-none]="!allowDragSelf">-->
+<!--  <path d="M0,0 L70,0 L70,15 L55,25 L0,25 z" />-->
+<!--</svg>-->
+<span class="dvp-group-label"></span>
+<div style="position: absolute; top: 0; left: 0" class="dvp-group-container dvp-bg-grid h-100 w-100 d-flex flex-column">
+  @for (row of rowProxy(); track i; let i = $index) {
+    <div class="dvp-grid-group-row">
+      @for (col of colProxy(); track j; let j = $index) {
+        <div class="dvp-grid-group-cell">{{ i + j + 1 }}</div>
+      }
+    </div>
+  }
+</div>
+<div #container class="dvp-group-container h-100 d-flex flex-row position-relative"></div>

@@ -1,0 +1,13 @@
+<mat-toolbar-row mat-dialog-title cdkDragHandle cdkDrag cdkDragRootElement=".cdk-overlay-pane">
+  <span>{{ label() }}</span>
+
+  <i class="bi bi-x-lg position-absolute" role="button" style="top: 20px; right: 20px" (click)="closeWin()"></i>
+</mat-toolbar-row>
+<div class="w-100 h-100 overflow-auto">
+  <ng-container [ngComponentOutlet]="content()" [ngComponentOutletInputs]="contentInputs()" />
+</div>
+
+<div class="w-100 dvp-win-wrapper-toolbar p-2">
+  <button mat-button (click)="closeWin(true)">Принять</button>
+  <button mat-button (click)="closeWin()">Отмена</button>
+</div>

@@ -1,0 +1,17 @@
+<nav class="navbar h-100 navbar-expand-lg bg-body-tertiary align-items-start d-flex flex-column">
+    <div class="container-fluid">
+        <button class="navbar-toggler d-block" type="button" data-bs-toggle="collapse" data-bs-target="#panel" aria-controls="panel" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+    </div>
+    <div class="collapse navbar-collapse bg-body-tertiary p-4" style="flex: auto; margin-top: 0.5rem" id="panel">
+        <div class="app-edit-tools" style="display: flex;    flex-direction: column;    height: 100%;">
+            <dvp-plot-tree-view [selectable]="SelectionMode.Single" [(selected)]="activeConfigs" [state]="[plotConf()]"></dvp-plot-tree-view>
+            @if(active()) {
+                <dvp-data-group-block [configuration]="active()" [state]="inputs()" (stateChanged)="upd($event)"></dvp-data-group-block>
+<!--                {{this.activeConfigs()[0]?.token | json}}-->
+<!--                {{active() | json}}-->
+            }
+        </div>
+    </div>
+</nav>

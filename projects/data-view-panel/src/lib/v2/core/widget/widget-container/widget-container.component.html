@@ -1,0 +1,12 @@
+<!-- TODO: ввести возможность включить заголовок на уровне рамки -->
+<div class="dvp-widget-headline">
+  @if (label()) {
+    <h5 class="dvp-widget-headline-text">{{ label() }}</h5>
+  }
+  @if (allowSettings()) {
+    <i class="bi bi-gear dvp-settings-icon dvp-widget-headline-text" role="button" (click)="openSettings()"></i>
+  }
+</div>
+<div class="h-100 w-100" [class.pt-3]="label()" [ngStyle]="containerStyles()">
+  <ng-container [ngComponentOutlet]="componentType()" [ngComponentOutletInputs]="componentInputs()" />
+</div>

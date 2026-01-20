@@ -1,0 +1,26 @@
+<ul class="list-group list-group-flush">
+  @for (node of nodes(); track $index) {
+    @if (isGroup(node)) {
+      <li class="list-group-item" [class.dvp-selected]="isSelected(node)" (click)="select(node)">
+        <i
+          class="fa-solid"
+          role="button"
+          [class.fa-chevron-down]="!isExpanded(node)"
+          [class.fa-chevron-up]="isExpanded(node)"
+          (click)="toggleState(node, $event)"
+          (mousedown)="preventSelect($event)"
+        >
+        </i>
+
+        <span (dblclick)="toggleState(node, $event)" (mousedown)="preventSelect($event)"> {{ getName(node) }}</span>
+      </li>
+      @if (isExpanded(node)) {
+        <dvp-plot-tree-view class="ps-4" [selectable]="selectable" [state]="$any(node).items" [(selected)]="selected" />
+      }
+    } @else {
+      <li class="list-group-item" [class.dvp-selected]="isSelected(node)" (click)="select(node)">
+        {{ getName(node) }}
+      </li>
+    }
+  }
+</ul>

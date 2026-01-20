@@ -1,0 +1,18 @@
+<div
+  class="w-100 h-100"
+  cdkDropList
+  cdkDropListOrientation="mixed"
+  [style]="gridStyles()"
+  (cdkDropListDropped)="drop($event)"
+>
+  @for (child of sortedChildren(); track child.id; let ind = $index) {
+    <dvp-widget-container
+      cdkDrag
+      [cdkDragDisabled]="!allowReorder()"
+      [style]="calculateStyle(child)"
+      [model]="child"
+      [data]="getChildData(child)"
+      (dataChanged)="updateData($event, child)"
+    />
+  }
+</div>

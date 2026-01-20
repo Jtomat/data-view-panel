@@ -1,0 +1,34 @@
+
+/*импортируем через @use, иначе тема затирает `font-family` у `fa-` при использовании с `k-icon`*/
+@use "@fortawesome/fontawesome-free/scss/fontawesome.scss";
+@use "@fortawesome/fontawesome-free/scss/regular.scss";
+@use "@fortawesome/fontawesome-free/scss/solid.scss";
+@use '@angular/material' as mat;
+@import "../../../../node_modules/bootstrap/scss/bootstrap";
+@import "../../../../node_modules/bootstrap-icons";
+@import "../lib/v2/default";
+
+
+
+html {
+  color-scheme: light dark;
+  @include mat.theme((
+          color: mat.$azure-palette,
+          typography: Roboto,
+          density: 0
+  ));
+}
+
+.input-group {
+  width: auto;
+}
+.input-group-text {
+  height: initial;
+}
+.dvp-drag-group {
+  top: 0;
+  left: 0;
+  position: absolute;
+  z-index: 1000;
+}
+

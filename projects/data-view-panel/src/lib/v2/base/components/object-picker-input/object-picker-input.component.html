@@ -1,0 +1,9 @@
+<div class="d-flex flex-row w-100 dvp-picker">
+  <button mat-button (click)="select()">
+    <i class="bi bi-search"></i>
+  </button>
+  <mat-form-field class="w-100">
+    <mat-label>{{ fieldLabel() }}</mat-label>
+    <input form matInput readonly type="text" [value]="stringify()" />
+  </mat-form-field>
+</div>

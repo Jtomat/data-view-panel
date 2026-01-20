@@ -1,0 +1,8 @@
+:host {
+  .list-group-item {
+    background: unset;
+    &.dvp-selected {
+      background: rgba(0, 255, 193, 0.3);
+    }
+  }
+}

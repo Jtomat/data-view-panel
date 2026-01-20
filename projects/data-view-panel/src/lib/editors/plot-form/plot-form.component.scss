@@ -1,0 +1,8 @@
+:host {
+  .nav-link {
+    border: white 1px solid;
+    &:not(.disabled) {
+      cursor: pointer;
+    }
+  }
+}

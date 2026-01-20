@@ -1,0 +1,26 @@
+<!--<form class="p-2" [formGroup]="formGroup">-->
+<!--  <mat-form-field class="w-100">-->
+<!--    <mat-label>Заголовок</mat-label>-->
+<!--    <input formControlName="label" form matInput />-->
+<!--  </mat-form-field>-->
+<!--  <div class="d-flex flex-row w-100 dvp-picker">-->
+<!--    <button mat-button [disabled]="formGroup.get('contentToken').disabled" (click)="selectWidget()">-->
+<!--      <i class="bi bi-search"></i>-->
+<!--    </button>-->
+<!--    <mat-form-field class="w-100">-->
+<!--      <mat-label>Виджет</mat-label>-->
+<!--      <input form matInput readonly type="text" [value]="widgetName()" />-->
+<!--    </mat-form-field>-->
+<!--  </div>-->
+
+<!--  @if (containerGroup) {-->
+<!--    <section [formGroup]="containerGroup">-->
+<!--      &lt;!&ndash;    <dvp-unit-input [(data)]="containerGroup.get('padding').value" />&ndash;&gt;-->
+<!--    </section>-->
+<!--  }-->
+<!--</form>-->
+<div class="p-2">
+  <dvp-object-picker-input fieldLabel="Виджет" textField="name" [pickerOptions]="repoTable" [(data)]="contentMeta" />
+  <dvp-widget-container [model]="form()" [data]="widget()" (dataChanged)="widget.set($event)" />
+</div>
+{{ widget() | json }}

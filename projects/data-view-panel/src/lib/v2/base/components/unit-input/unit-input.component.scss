@@ -1,0 +1,16 @@
+:host{
+  display: flex;
+  flex-direction: row;
+  ::ng-deep {
+    .dvp-unit-text {
+      .mdc-text-field {
+        border-top-right-radius: 0;
+      }
+    }
+    .dvp-unit {
+      .mdc-text-field {
+        border-top-left-radius: 0;
+      }
+    }
+  }
+}

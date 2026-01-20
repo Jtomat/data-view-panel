@@ -1,0 +1,8 @@
+<mat-form-field class="w-100">
+  <mat-label>{{ fieldLabel() }}</mat-label>
+  <mat-select [value]="optionValue(data())" (selectionChange)="data.set(getOptionByValue($event?.value))">
+    @for (opt of options(); track opt) {
+      <mat-option [value]="optionValue(opt)">{{ optionText(opt) }}</mat-option>
+    }
+  </mat-select>
+</mat-form-field>

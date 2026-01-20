@@ -1,0 +1,22 @@
+:host {
+  overflow: hidden;
+  ::ng-deep {
+    .dvp-mat-dialog-resize {
+      resize: both;
+      overflow: auto;
+      max-width: unset !important;
+      max-height: unset !important;
+      position: absolute !important;
+    }
+  }
+
+  .dvp-win-wrapper-toolbar {
+    background-color:  var(--mat-sys-surface-dim);
+    border-top: solid 1px var(--mat-sys-outline-variant);
+  }
+
+  mat-toolbar-row {
+    background: var(--mat-sys-on-primary-container) ;
+    color: var(--mat-sys-on-primary) ;
+  }
+}
